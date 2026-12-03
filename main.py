@@ -8,11 +8,14 @@ def main():
     parser.add_argument("-v", "--verbose", action="store_true")  # on/off flag
     parser.add_argument("day")  # option that takes a value
     parser.add_argument("part")  # option that takes a value
-    parser.add_argument("filename")  # positional argument
+    parser.add_argument("filename", help="input filename within the day folder, or - for stdin")
     args = parser.parse_args()
 
-    with open(args.day + "/" + args.filename) as f:
-        content = f.read()
+    if args.filename == "-":
+        content = sys.stdin.read()
+    else:
+        with open(args.day + "/" + args.filename) as f:
+            content = f.read()
 
     day_module = load_module(f"{args.day}/{args.day}.py", "day")
     if args.part == "part1":
